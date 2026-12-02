@@ -1,0 +1,1 @@
+{ "name": "castpi", "private": true, "type": "module", "dependencies": { "yt-cast-receiver": "^1" } }

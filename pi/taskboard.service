@@ -1,0 +1,16 @@
+[Unit]
+Description=TV task board (Decks)
+
+[Service]
+# Hide the text cursor and stop the console from blanking the screen the app draws on.
+ExecStartPre=-/bin/sh -c "setterm -cursor off -blank 0 -powerdown 0 </dev/tty1 >/dev/tty1"
+ExecStart=/usr/bin/python3 /opt/taskboard/taskboard.py
+# On shutdown or reboot the app is asked to put the TV in standby first (needs the app still running).
+ExecStop=-/usr/local/bin/tv shutdown
+TimeoutStopSec=25
+Restart=always
+# Runs as root on purpose: raw ICMP ping, /dev/fb0, vcgencmd and the CEC adapter all need it.
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

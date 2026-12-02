@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Decks</title>
+<style>
+@font-face{font-family:"Material Icons";font-style:normal;font-weight:400;src:url(/fonts/mi.woff2) format("woff2")}
+.mi{font-family:"Material Icons";font-weight:400;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;width:1em;overflow:hidden;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;vertical-align:middle}
+:root{--bg:#000;--card:rgba(36,36,40,.56);--card2:rgba(120,120,128,.26);--sep:rgba(255,255,255,.1);--text:#fff;--mute:#8e8e93;--acc:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:#000}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.68)),var(--bgimg,none) center/cover no-repeat}
+.grp,.card,.tile,.t,.pill{-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.grp,.card,.tile{border-radius:16px}.t{border-radius:14px}
+body{margin:0;background:transparent;color:var(--text);font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:14px 14px 84px;-webkit-font-smoothing:antialiased}
+main{max-width:1700px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 2px 12px}
+h1{font-size:30px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.pill .mi{font-size:16px}
+.gh{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:18px 16px 6px}
+.grp{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:10px}
+details.grp>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;font-weight:600;cursor:pointer}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary .chev{margin-left:auto;color:var(--mute);transition:transform .2s}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open]>summary{border-bottom:.5px solid var(--sep)}
+.row{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px}
+.row+.row{border-top:.5px solid var(--sep)}
+.row.col{flex-direction:column;align-items:stretch;gap:6px}
+.row.col>.top{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.mute{color:var(--mute);font-size:13px}.sub{display:block;color:var(--mute);font-size:12px}
+.val{color:var(--mute);cursor:pointer;font-variant-numeric:tabular-nums}
+.ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}.ico .mi{font-size:19px}
+input,select,button{font:inherit;color:inherit;border:0;border-radius:10px;background:var(--card2);padding:10px 12px;min-width:0}
+input::placeholder{color:#636366}
+input[type=text],input[type=search],input:not([type]){background:var(--card2)}
+select{appearance:none;-webkit-appearance:none;padding-right:12px;color:var(--acc);text-align:right}
+button{cursor:pointer;transition:filter .15s,transform .1s}button:active{filter:brightness(1.35);transform:scale(.98)}
+.btn{background:var(--card2);color:var(--acc);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--acc);color:#fff}.btn.red{color:var(--red)}.btn.full{width:100%}
+.btn .mi{font-size:19px}
+.seg{display:flex;background:var(--card2);border-radius:9px;padding:2px;margin:4px 14px 8px}
+.seg button{flex:1;background:none;padding:7px 4px;font-size:13px;font-weight:500;border-radius:7px}
+.seg .on{background:#636366;color:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.row>.seg{margin:0}
+.sw{position:relative;width:51px;height:31px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;z-index:1;cursor:pointer;padding:0}
+.sw i{position:absolute;inset:0;background:#39393d;border-radius:16px;transition:.25s}
+.sw i:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:.25s}
+.sw input:checked+i{background:var(--green)}.sw input:checked+i:after{transform:translateX(20px)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;padding:0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--acc) var(--p),#48484a var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;margin-top:-11px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#48484a}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff}
+input[type=time],input[type=date],input[type=number]{color-scheme:dark}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(28,28,30,.78);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-top:.5px solid var(--sep);padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:none;color:var(--mute);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0;border-radius:0}
+nav button.on{color:var(--acc)}nav .mi{font-size:25px}
+.brand{display:none}
+#pv{width:100%;display:block;background:#000;border-radius:10px;aspect-ratio:3/2;object-fit:contain}
+.tr{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:10px}.tr .btn{padding:11px 0}
+.tv{max-width:780px;margin:6px auto 0}
+.bezel{background:#101012;border:1px solid #2c2c30;padding:10px 10px 4px}
+.screen{position:relative;background:#000;overflow:hidden;aspect-ratio:16/9}
+.screen img{width:100%;height:100%;object-fit:contain;display:block}
+.leds{display:flex;justify-content:center;align-items:center;gap:8px;height:12px}
+.leds i{width:4px;height:4px;border-radius:50%;background:#3a3a3e}
+.leds i.g.on{background:var(--green)}.leds i.r.on{background:var(--red)}
+.neck{width:70px;height:30px;margin:0 auto;background:#1b1b1e}
+.foot{width:38%;height:8px;margin:0 auto;background:#26262a}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;max-width:640px;margin:14px auto 0}
+.cols.t2h{gap:18px}
+.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px}
+.cols{display:grid;gap:12px;align-items:start}
+.grid2{column-width:310px;column-gap:12px}
+.grid2>*{break-inside:avoid;margin:0 0 12px!important}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.tile{background:var(--card);border-radius:12px;padding:10px}
+.tile img{width:100%;display:block;border-radius:8px;background:#000;aspect-ratio:16/9}
+.tile .row{padding:8px 2px 0;min-height:0}
+.t{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:8px 14px;margin-bottom:6px}
+.t span{flex:1;word-break:break-word}.t.done span{color:var(--mute);text-decoration:line-through}
+.t input[type=checkbox]{width:22px;height:22px;padding:0;accent-color:var(--green);border-radius:50%}
+.t button{padding:2px 6px;background:none;color:var(--mute);display:grid}
+.chips{display:flex;gap:6px;padding:6px 14px 10px;flex-wrap:wrap}.chips button{padding:6px 12px;font-size:13px;border-radius:999px;color:var(--acc)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.ph{position:relative;aspect-ratio:1;cursor:pointer}.ph img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.ph.off img{opacity:.35}
+.badge{position:absolute;left:6px;bottom:6px;background:#000b;border-radius:8px;padding:1px 7px;font-size:12px}
+.days{display:flex;gap:6px;padding:6px 14px 12px}.days button{flex:1;padding:9px 0;border-radius:999px;font-weight:600}.days .on{background:var(--acc);color:#fff}
+.sws{display:flex;gap:12px;padding:6px 14px 12px}.sws button{width:34px;height:34px;border-radius:50%;padding:0;border:3px solid #26262a}.sws .on{box-shadow:0 0 0 2px #fff}
+.kv{display:flex;justify-content:space-between;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--mute)}.dot.up{background:var(--green)}.dot.down{background:var(--red)}
+.ticks{display:flex;gap:1px;height:12px;align-items:stretch}.ticks i{width:3px;border-radius:1px;background:var(--green)}.ticks i.x{background:var(--red)}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;padding:12px 14px}
+.stat div{background:var(--card2);border-radius:10px;padding:8px 10px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.wxnow{background:var(--card2);border-radius:10px;padding:10px 12px;margin:4px 14px 8px;font-size:14px}
+#wxres{padding:0 14px 8px}#wxres button{display:block;width:100%;text-align:left;margin-top:6px}
+.wk{display:grid;grid-template-columns:1.1fr .6fr 1.2fr 1fr 1fr 1fr;gap:6px;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
+.wk.h{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px;overflow:auto}
+.mbox{width:100%;max-width:520px}.mbox img{width:100%;max-height:48vh;object-fit:contain;border-radius:12px;display:block;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) scale(.96);background:rgba(60,60,66,.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);padding:10px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;z-index:10;font-weight:500}
+#toast.on{opacity:1;transform:translateX(-50%) scale(1)}
+[hidden]{display:none!important}
+@media(min-width:700px){h1{font-size:34px}}
+@media(min-width:860px){
+  body{padding:22px 30px 30px 250px}
+  nav{right:auto;top:0;width:222px;flex-direction:column;gap:2px;padding:18px 12px;border-top:0;border-right:.5px solid var(--sep)}
+  .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;padding:4px 10px 16px}
+  .brand .ico{background:var(--acc)}
+  nav button{flex:none;flex-direction:row;gap:12px;font-size:15px;font-weight:500;padding:9px 12px;border-radius:9px;justify-content:flex-start}
+  nav button.on{background:rgba(255,255,255,.1);color:var(--text)}nav button.on .mi{color:var(--acc)}
+  nav .mi{font-size:22px}
+  .cols.t2{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
+  .cols.t2h{grid-template-columns:minmax(0,1fr) 360px}
+  .side{position:sticky;top:20px}
+  .cols:not(.t2)>.side{position:static;max-width:640px}
+  #toast{bottom:26px}
+}
+@media(min-width:1320px){
+  .cols:not(.t2){grid-template-columns:minmax(360px,440px) minmax(0,1fr)}
+  .cols:not(.t2)>.side{position:sticky;max-width:none}
+}
+</style>
+
+<nav>
+  <div class="brand"><span class="ico"><i class="mi">view_carousel</i></span>Decks</div>
+  <button data-t="home"><i class="mi">home</i>Home</button>
+  <button data-t="tasks"><i class="mi">check_circle_outline</i>Tasks</button>
+  <button data-t="screen"><i class="mi">slideshow</i>Screen</button>
+  <button data-t="analytics"><i class="mi">assessment</i>Analytics</button>
+  <button data-t="photos"><i class="mi">photo_library</i>Photos</button>
+  <button data-t="tv"><i class="mi">settings_remote</i>TV</button>
+  <button data-t="system"><i class="mi">settings</i>System</button>
+</nav>
+
+<main>
+<header><h1 id="title">Tasks</h1><div class="pills"><span class="pill" id="wx" hidden></span><span class="pill" id="live"></span></div></header>
+
+<section class="tab" id="home">
+  <div class="cols t2h">
+    <div>
+      <div class="tv">
+        <div class="bezel"><div class="screen"><img id="hpv" alt="What the TV shows right now"></div><div class="leds"><i class="g" id="ledg"></i><i class="r" id="ledr"></i></div></div>
+        <div class="neck"></div><div class="foot"></div>
+      </div>
+      <div class="tr" style="max-width:520px;margin:16px auto 0">
+        <button class="btn" data-c="prev" title="Previous"><i class="mi">skip_previous</i></button>
+        <button class="btn pri" data-c="toggle" id="hhold" title="Pause or resume"><i class="mi">pause</i></button>
+        <button class="btn" data-c="next" title="Next"><i class="mi">skip_next</i></button>
+      </div>
+      <div class="mute" id="hinfo" style="text-align:center;margin-top:10px">&nbsp;</div>
+      <div class="grp" id="sbbar" hidden style="max-width:520px;margin:14px auto 0"><div class="row"><span class="ico" style="background:#5e5ce6"><i class="mi">bedtime</i></span><span class="grow">Standby<span class="sub">Display off to save power</span></span><button class="btn pri" id="sbwake">Wake</button></div></div>
+      <div class="quick" id="quick">
+        <button class="btn" data-show="board"><i class="mi">check_circle_outline</i>Tasks</button>
+        <button class="btn" data-show="weather"><i class="mi">wb_sunny</i>Weather</button>
+        <button class="btn" data-show="network"><i class="mi">wifi</i>Network</button>
+        <button class="btn" data-show="planes"><i class="mi">flight</i>Aircraft</button>
+      </div>
+    </div>
+    <div>
+      <div class="gh" style="margin-top:0">Show on TV for a moment</div>
+      <div class="grp">
+        <div class="seg" id="castseg" style="margin-top:10px"><button data-v="text" class="on">Message</button><button data-v="image">Image</button><button data-v="random">Surprise me</button></div>
+        <div id="cp_text">
+          <div class="row"><input id="ctext" placeholder="Type something to show" maxlength="200" class="grow"></div>
+          <div class="sws" id="cbg"><button data-bg="#0a84ff" class="on" style="background:#0a84ff"></button><button data-bg="#30d158" style="background:#30d158"></button><button data-bg="#ff9f0a" style="background:#ff9f0a"></button><button data-bg="#ff375f" style="background:#ff375f"></button><button data-bg="#bf5af2" style="background:#bf5af2"></button><button data-bg="#636366" style="background:#636366"></button></div>
+        </div>
+        <div id="cp_image" hidden><div class="row"><button class="btn" id="cpick"><i class="mi">image</i>Choose an image</button><span class="mute grow" id="cname">Nothing chosen</span></div><input type="file" id="cfile" accept="image/*" hidden></div>
+        <div id="cp_random" hidden><div class="row"><span class="mute">A random fact, a dice roll, a coin flip, or one of your photos.</span></div></div>
+        <div class="row col"><div class="top"><span class="grow">Stays for</span><span class="val" data-for="csecs"></span></div>
+          <input type="range" id="csecs" min="5" max="120" step="5" value="15" data-u=" s"></div>
+        <div class="row" style="gap:8px"><button class="btn pri grow" id="cgo"><i class="mi">cast</i>Show on TV</button><button class="btn red" id="cstop" title="Stop now"><i class="mi">stop</i></button></div>
+      </div>
+      <div class="mute" id="cstate" style="margin:0 16px"></div>
+      <div class="mute" style="margin:8px 16px">After the time is up the TV goes back to the slideshow by itself.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tasks" hidden>
+  <div class="cols t2">
+    <div class="side">
+      <form id="tf">
+        <div class="grp">
+          <div class="row"><input id="tt" placeholder="New task" maxlength="120" required class="grow" style="background:none;padding-left:0"></div>
+          <div class="chips" id="dchips"><button type="button" data-o="0">Today</button><button type="button" data-o="1">Tomorrow</button><button type="button" data-o="7">Next week</button></div>
+          <div class="row"><span class="grow">Date</span><input id="td" type="date" required></div>
+        </div>
+        <button class="btn pri full"><i class="mi">add</i>Add task</button>
+      </form>
+      <button id="clr" class="btn full" style="margin-top:8px"><i class="mi">done_all</i>Clear completed</button>
+      <div class="gh">Google Tasks</div>
+      <div class="grp" id="gbox">
+        <div class="row"><span class="grow" id="gst">…</span></div>
+        <div class="row" id="gpaste" hidden><input id="gcode" class="grow" placeholder="Paste the Apps Script web app URL" style="background:none;padding-left:0"></div>
+      </div>
+      <button id="gbtn" class="btn full"><i class="mi">link</i>Connect</button>
+      <button id="gsync" class="btn full" style="margin-top:8px" hidden><i class="mi">sync</i>Sync now</button>
+    </div>
+    <div id="tl"></div>
+  </div>
+</section>
+
+<section class="tab" id="screen" hidden>
+  <div class="cols">
+    <div class="side card">
+      <img id="pv" alt="Live preview of the TV">
+      <div class="tr"><button class="btn" data-c="prev" title="Previous"><i class="mi">skip_previous</i></button><button class="btn pri" data-c="toggle" id="hold" title="Pause or resume"><i class="mi">pause</i></button><button class="btn" data-c="next" title="Next"><i class="mi">skip_next</i></button></div>
+      <div class="mute" id="pvinfo" style="margin-top:10px">Live view of what the TV shows</div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="gh" style="margin-top:0">Slideshow</div>
+        <div class="grp">
+          <div class="seg" data-seg="mode" style="margin-top:10px"><button data-v="board">Decks only</button><button data-v="alternate">Photos + decks</button><button data-v="photos">Photos only</button></div>
+          <div class="row"><span class="ico" style="background:#ff375f"><i class="mi">shuffle</i></span><span class="grow">Shuffle photos<span class="sub">New order every round</span></span><label class="sw"><input type="checkbox" data-k="shuffle"><i></i></label></div>
+          <div class="row col"><div class="top"><span class="ico" style="background:#5e5ce6"><i class="mi">timer</i></span><span class="grow">Each photo stays</span><span class="val" data-for="ps"></span></div>
+            <input type="range" id="ps" min="3" max="120" step="1" data-k="photo_secs" data-u=" s"></div>
+        </div>
+        <div class="mute" style="margin:0 16px">Decks appear between photos. Tap a number to type an exact value.</div>
+      </div>
+
+      <div id="deckcfg"></div>
+
+      <div>
+        <div class="gh" style="margin-top:0">Transition</div>
+        <div class="grp">
+          <div class="row"><span class="ico" style="background:#64d2ff"><i class="mi">swap_horiz</i></span><span class="grow">Effect</span>
+            <select data-k="transition"><option value="none">None (cut)</option><option value="fade">Crossfade</option><option value="fade_black">Fade through black</option><option value="slide">Slide</option><option value="wipe">Wipe</option><option value="random">Random</option></select></div>
+          <div class="row col"><div class="top"><span class="grow">Duration</span><span class="val" data-for="tm"></span></div>
+            <input type="range" id="tm" min="100" max="3000" step="50" data-k="transition_ms" data-u=" ms"></div>
+          <div class="row"><span class="grow">Smooth start and end</span><label class="sw"><input type="checkbox" data-k="ease"><i></i></label></div>
+          <div class="row"><button class="btn full" data-c="next"><i class="mi">play_arrow</i>Try it on the TV</button></div>
+        </div>
+        <div class="mute" style="margin:0 16px">A Pi 2B draws crossfades at about 5 frames per second and slide or wipe at about 11, so those two look smoother.</div>
+      </div>
+
+      <div>
+        <div class="gh" style="margin-top:0">Photo look</div>
+        <div class="grp">
+          <div class="seg" data-seg="photo_fit" style="margin-top:10px"><button data-v="fit">Fit whole photo</button><button data-v="fill">Fill screen</button></div>
+          <div class="seg" data-seg="photo_bg" style="margin-top:0"><button data-v="blur">Blurred background</button><button data-v="black">Black background</button></div>
+          <div class="row col"><div class="top"><span class="grow">Brightness</span><span class="val" data-for="pb"></span></div>
+            <input type="range" id="pb" min="50" max="150" step="5" data-k="photo_brightness" data-u="%"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="gh" style="margin-top:0">Clock</div>
+        <div class="grp">
+          <div class="row"><span class="ico" style="background:#0a84ff"><i class="mi">schedule</i></span><span class="grow">Clock on photos</span><label class="sw"><input type="checkbox" data-k="photo_clock"><i></i></label></div>
+          <div class="seg" data-seg="clock_pos" style="margin-top:8px"><button data-v="tl">Top left</button><button data-v="tr">Top right</button><button data-v="bl">Bottom left</button><button data-v="br">Bottom right</button></div>
+          <div class="row col"><div class="top"><span class="grow">Size</span><span class="val" data-for="cs"></span></div>
+            <input type="range" id="cs" min="50" max="200" step="5" data-k="clock_size" data-u="%"></div>
+          <div class="row"><span class="grow">Show the date</span><label class="sw"><input type="checkbox" data-k="clock_date"><i></i></label></div>
+          <div class="row"><span class="grow">24-hour clock (everywhere)</span><label class="sw"><input type="checkbox" data-k="clock24"><i></i></label></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="gh" style="margin-top:0">Weather</div>
+        <div class="grp">
+          <div class="row"><span class="ico" style="background:#0a84ff"><i class="mi">wb_sunny</i></span><span class="grow">Show weather on the TV</span><label class="sw"><input type="checkbox" data-k="weather.enabled"><i></i></label></div>
+          <div class="wxnow" id="wxnow">Loading&hellip;</div>
+          <div class="row"><span class="grow">Location<span class="sub" id="wxcity"></span></span><button class="btn" id="wxchg"><i class="mi">place</i>Change</button></div>
+          <div id="wxsearch" hidden>
+            <div class="row"><input id="wxq" placeholder="Search for a city" class="grow"><button id="wxgo" class="btn pri"><i class="mi">search</i></button></div>
+            <div id="wxres"></div>
+          </div>
+          <div class="seg" data-seg="weather.units" style="margin-top:8px"><button data-v="c">&deg;C</button><button data-v="f">&deg;F</button></div>
+          <div class="row"><span class="grow">Also show on photos</span><label class="sw"><input type="checkbox" data-k="weather.on_photos"><i></i></label></div>
+          <div class="row"><button class="btn full" id="wxref"><i class="mi">refresh</i>Refresh now</button></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="gh" style="margin-top:0">Night dimming</div>
+        <div class="grp">
+          <div class="row"><span class="ico" style="background:#5e5ce6"><i class="mi">brightness_3</i></span><span class="grow">Dim the screen at night</span><label class="sw"><input type="checkbox" data-k="night.enabled"><i></i></label></div>
+          <div class="row"><span class="grow">From</span><input type="time" data-k="night.from"></div>
+          <div class="row"><span class="grow">Until</span><input type="time" data-k="night.to"></div>
+          <div class="row col"><div class="top"><span class="grow">Brightness at night</span><span class="val" data-for="nl"></span></div>
+            <input type="range" id="nl" min="5" max="100" step="5" data-k="night.level" data-u="%"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="gh" style="margin-top:0">Tasks deck</div>
+        <div class="grp">
+          <div class="row"><span class="ico" style="background:#ff9f0a"><i class="mi">check_circle_outline</i></span><span class="grow">Show completed tasks</span><label class="sw"><input type="checkbox" data-k="show_done"><i></i></label></div>
+          <div class="row"><span class="ico" style="background:#bf5af2"><i class="mi">palette</i></span><span class="grow">Accent color</span></div>
+          <div class="sws"><button data-c2="#4f8cff" style="background:#4f8cff"></button><button data-c2="#30d158" style="background:#30d158"></button><button data-c2="#ff9f0a" style="background:#ff9f0a"></button><button data-c2="#ff6b9d" style="background:#ff6b9d"></button><button data-c2="#bf5af2" style="background:#bf5af2"></button><button data-c2="#64d2ff" style="background:#64d2ff"></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="analytics" hidden>
+  <div class="gh" style="margin-top:0">Live decks</div>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2" style="margin-top:6px">
+    <div>
+      <div class="gh">Network devices</div>
+      <div class="grp">
+        <div class="stat" id="netstat"></div>
+        <div id="netlist"></div>
+        <div class="row"><input id="dn" placeholder="Name" maxlength="24" style="width:34%"><input id="dh" placeholder="IP or host name" maxlength="63" class="grow"><button class="btn pri" id="da"><i class="mi">add</i></button></div>
+        <div class="row"><button class="btn full" id="dscan"><i class="mi">wifi</i>Scan this network</button></div>
+        <div id="scanres"></div>
+      </div>
+      <div class="mute" style="margin:0 16px">Devices are pinged every 20 seconds. Turn on the Network deck in Screen to show them on the TV.</div>
+    </div>
+
+    <div>
+      <div class="gh">Aircraft near Kuwait</div>
+      <div class="grp">
+        <div class="stat" id="plstat"></div>
+        <div id="pllist"></div>
+      </div>
+      <div class="mute" style="margin:0 16px">Live ADS-B data from adsb.lol, refreshed about every 45 seconds while this page or the deck is in use.</div>
+    </div>
+
+    <div>
+      <div class="gh">Weather this week</div>
+      <div class="grp" id="weekbox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="photos" hidden>
+  <div class="grp"><div class="row"><button class="btn pri" id="pu"><i class="mi">add</i>Add photos</button><span class="mute grow" id="pst"></span></div></div>
+  <input id="pf" type="file" accept="image/*" multiple hidden>
+  <div class="pg" id="pg"></div>
+</section>
+
+<section class="tab" id="tv" hidden>
+  <div class="grid2">
+    <div>
+      <div class="gh" style="margin-top:0">Power</div>
+      <div class="grp">
+        <div class="row" style="gap:8px"><button class="btn pri grow" data-r="on"><i class="mi">power_settings_new</i>On</button><button class="btn grow" data-r="off">Standby</button><button class="btn grow" data-r="pi"><i class="mi">tv</i>Show Pi</button></div>
+        <div class="row"><span class="mute">First press after a restart can take about 5 seconds.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="gh" style="margin-top:0">Schedule</div>
+      <div class="grp">
+        <div class="row"><span class="ico" style="background:#30d158"><i class="mi">schedule</i></span><span class="grow">Turn TV on and off</span><label class="sw"><input type="checkbox" data-k="tv.schedule"><i></i></label></div>
+        <div class="row"><span class="grow">Turn on at</span><input type="time" data-k="tv.on"></div>
+        <div class="row"><span class="grow">Turn off at</span><input type="time" data-k="tv.off"></div>
+        <div class="row" style="border-top:.5px solid var(--sep)"><span class="mute">Days when both happen</span></div>
+        <div class="days" style="padding-top:0"><button data-d="0">M</button><button data-d="1">T</button><button data-d="2">W</button><button data-d="3">T</button><button data-d="4">F</button><button data-d="5">S</button><button data-d="6">S</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="gh" style="margin-top:0">Standby (low power)</div>
+      <div class="grp">
+        <div class="row"><span class="ico" style="background:#5e5ce6"><i class="mi">bedtime</i></span><span class="grow">Allow standby<span class="sub">Display off, slowest clock, LEDs off</span></span><label class="sw"><input type="checkbox" data-k="standby.enabled"><i></i></label></div>
+        <div class="row"><span class="grow">Sleep during these hours</span><label class="sw"><input type="checkbox" data-k="standby.by_time"><i></i></label></div>
+        <div class="row"><span class="grow">Sleep from</span><input type="time" data-k="standby.from"></div>
+        <div class="row"><span class="grow">Wake at</span><input type="time" data-k="standby.to"></div>
+        <div class="row"><span class="grow">Also sleep while the TV is off<span class="sub">After it has been off for 2 minutes</span></span><label class="sw"><input type="checkbox" data-k="standby.with_tv"><i></i></label></div>
+        <div class="row"><span class="grow">Switch the HDMI signal off while asleep</span><label class="sw"><input type="checkbox" data-k="standby.hdmi_off"><i></i></label></div>
+        <div class="row"><button class="btn pri full" id="wakebtn"><i class="mi">wb_sunny</i>Wake for 30 minutes</button></div>
+      </div>
+      <div class="mute" id="sbstate" style="margin:0 16px">&nbsp;</div>
+      <div class="mute" style="margin:6px 16px">A Pi 2B can't truly deep-sleep or wake itself, so this is a light sleep: it drops the clock to its slowest, switches off the display signal and LEDs, and pauses background jobs. It saves a little power and runs cooler. The web page and the TV schedule keep working, and turning the TV on wakes it.</div>
+    </div>
+    <div>
+      <div class="gh" style="margin-top:0">Automatic</div>
+      <div class="grp">
+        <div class="row"><span class="grow">Turn on when the Pi starts<span class="sub">Skipped if the schedule says off</span></span><label class="sw"><input type="checkbox" data-k="tv.on_at_boot"><i></i></label></div>
+        <div class="row"><span class="grow">Turn off when the Pi shuts down or reboots</span><label class="sw"><input type="checkbox" data-k="tv.off_at_shutdown"><i></i></label></div>
+      </div>
+      <div class="mute" style="margin:0 16px">A sudden power cut can't turn the TV off: the Pi is already dead. In the TV menu, switch on "No signal power off" so it sleeps by itself. This Sony does not accept remote keys over HDMI-CEC.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="system" hidden>
+  <div class="grid2">
+    <div><div class="gh" style="margin-top:0">Raspberry Pi</div><div class="grp" id="st"></div></div>
+    <div><div class="gh" style="margin-top:0">Display</div><div class="grp"><div class="row"><button id="rst" class="btn red full"><i class="mi">restore</i>Reset display settings</button></div></div>
+      <div class="mute" style="margin:0 16px">Tasks, photos and tracked devices are kept.</div>
+      <div class="gh">Power</div>
+      <div class="grp">
+        <div class="row"><button class="btn full" data-pw="reboot"><i class="mi">restart_alt</i>Restart Pi</button></div>
+        <div class="row"><button class="btn red full" data-pw="poweroff"><i class="mi">power_settings_new</i>Shut down Pi</button></div>
+      </div>
+      <div class="mute" style="margin:0 16px">After shutting down, the Pi only comes back when its power is unplugged and replugged.</div></div>
+  </div>
+</section>
+</main>
+
+<div id="lb" hidden><div class="mbox">
+  <img alt="">
+  <div class="grp">
+    <div class="row"><span class="grow">Include in slideshow</span><label class="sw"><input type="checkbox" id="pin"><i></i></label></div>
+    <div class="row"><span class="grow">Seconds on screen<span class="sub">Empty = use the default</span></span><input type="number" id="psec" min="3" max="600" placeholder="default" style="width:96px;text-align:right"></div>
+    <div class="row"><button class="btn full" id="pbg"><i class="mi">wallpaper</i><span>Use as background</span></button></div>
+    <div class="row" style="gap:8px"><button class="btn pri grow" id="pshow"><i class="mi">tv</i>Show now</button><button class="btn red grow" id="pdel"><i class="mi">delete</i></button><button class="btn grow" id="pclose">Close</button></div>
+  </div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+async function api(p,b,raw){
+  const r=await fetch('/api/'+p,{method:b===undefined?'GET':'POST',headers:{'X-Decks':'1'},body:raw?b:b===undefined?undefined:JSON.stringify(b)});
+  if(!r.ok)throw new Error(r.status);return r.json()}
+const mi=n=>'<i class="mi">'+n+'</i>';
+let cfg=null,tt,cur=null,held=null,tabNow='';
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>iso(new Date());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+function dlabel(d){if(d===today())return'Today';if(d===plus(1))return'Tomorrow';
+  return new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+const wide=()=>matchMedia('(min-width:860px)').matches;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+
+/* decks: label, Material icon, icon color */
+const DECKS={board:['Tasks board','check_circle_outline','#ff9f0a'],weather:['Weather','wb_sunny','#0a84ff'],network:['Network','wifi','#30d158'],planes:['Aircraft','flight','#bf5af2']};
+const EVERY=[[0,'Once per round'],[1,'After every photo'],[2,'After every 2 photos'],[3,'After every 3 photos'],[4,'After every 4 photos'],[5,'After every 5 photos'],[6,'After every 6 photos'],[8,'After every 8 photos'],[10,'After every 10 photos']];
+function buildDecks(){
+  const box=$('#deckcfg');
+  box.innerHTML='<div class="gh" style="margin-top:0">Decks</div><div class="mute" style="margin:0 16px 8px">Choose which decks appear between photos, how often, and for how long.</div>'
+   +'<div class="grp" id="deckwarn" hidden><div class="row"><span class="ico" style="background:#ff9f0a">'+mi('info_outline')+'</span><span class="grow">Decks are hidden while the slideshow is on <b>Photos only</b>. Switch to <b>Photos + decks</b> above.</span></div></div>';
+  Object.entries(DECKS).forEach(([id,[name,icon,col]])=>{
+    const g=el('div','grp');
+    g.innerHTML='<div class="row"><span class="ico" style="background:'+col+'">'+mi(icon)+'</span><span class="grow"><b>'+name+'</b></span><label class="sw"><input type="checkbox" data-k="decks.'+id+'.show"><i></i></label></div>'
+     +'<div class="row"><span class="grow">Appears</span><select data-num data-k="decks.'+id+'.every">'+EVERY.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select></div>'
+     +'<div class="row col"><div class="top"><span class="grow">Stays for</span><span class="val" data-for="dk_'+id+'"></span></div><input type="range" id="dk_'+id+'" min="5" max="120" step="1" data-k="decks.'+id+'.secs" data-u=" s"></div>'
+     +(id==='planes'?'<div class="row col"><div class="top"><span class="grow">Range from Kuwait</span><span class="val" data-for="pr"></span></div><input type="range" id="pr" min="25" max="250" step="5" data-k="planes.radius" data-u=" nm"></div>':'');
+    box.append(g)})}
+
+/* tabs */
+const NAMES={home:'Home',tasks:'Tasks',screen:'Screen',analytics:'Analytics',photos:'Photos',tv:'TV',system:'System'};
+function show(t){
+  tabNow=t;$('#title').textContent=NAMES[t];
+  $$('.tab').forEach(e=>e.hidden=e.id!==t);
+  $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  history.replaceState(null,'','#'+t);
+  if(t==='home')pv();if(t==='tasks'){loadTasks();loadG()}if(t==='screen'){pv();loadWx()}if(t==='analytics')loadAnalytics(true);
+  if(t==='photos')loadPhotos();if(t==='system')loadStatus();if(t==='tv')pv()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+setInterval(()=>{if(document.hidden||!$('#lb').hidden)return;
+  if(tabNow==='screen'||tabNow==='home')pv();if(tabNow==='system')loadStatus();if(tabNow==='analytics')loadAnalytics(false)},4000);
+setInterval(()=>{if(!document.hidden)loadWx()},120000);
+
+/* tasks */
+async function loadTasks(){
+  const ts=await api('tasks'),l=$('#tl'),g={},t0=today();l.textContent='';
+  ts.sort((a,b)=>a.date.localeCompare(b.date)||a.done-b.done).forEach(t=>(g[t.date]=g[t.date]||[]).push(t));
+  if(!ts.length)l.append(el('p','mute','No tasks yet.'));
+  Object.keys(g).sort().forEach(d=>{
+    const h=el('div','gh',dlabel(d));if(d<t0)h.style.color='var(--red)';l.append(h);
+    g[d].forEach(t=>{
+      const r=el('div','t'+(t.done?' done':''));
+      const c=el('input');c.type='checkbox';c.checked=t.done;c.onchange=()=>api('toggle',{id:t.id}).then(loadTasks);
+      const x=el('button');x.innerHTML=mi('close');x.onclick=()=>api('delete',{id:t.id}).then(loadTasks);
+      r.append(c,el('span','',t.text),x);l.append(r)})})}
+$('#td').value=today();
+$('#dchips').onclick=e=>{const b=e.target.closest('button');if(b)$('#td').value=plus(+b.dataset.o)};
+$('#tf').onsubmit=async e=>{e.preventDefault();
+  try{await api('add',{text:$('#tt').value,date:$('#td').value});$('#tt').value='';loadTasks()}catch(_){toast('Could not add')}};
+$('#clr').onclick=()=>api('clear',{}).then(loadTasks).catch(()=>toast('Failed'));
+
+/* Google Tasks: paste the Apps Script web app URL; the secret key already lives on the Pi */
+let gs=null;
+async function loadG(){
+  gs=(await api('status')).google;$('#gpaste').hidden=gs.on;
+  $('#gst').textContent=!gs.ready?'Not set up on the Pi':gs.on?(gs.err?'Error: '+gs.err:'Connected · synced '+(gs.last?new Date(gs.last*1e3).toLocaleTimeString():'…')):'Not connected';
+  $('#gbtn').hidden=!gs.ready;$('#gbtn').innerHTML=gs.on?mi('link_off')+'Disconnect':mi('link')+'Connect';$('#gsync').hidden=!gs.on}
+$('#gbtn').onclick=async()=>{
+  try{
+    if(gs.on)await api('g_off',{});
+    else{await api('g_url',{url:$('#gcode').value});$('#gcode').value='';toast('Connected')}
+    loadG();loadTasks()
+  }catch(_){toast('Failed')}};
+$('#gsync').onclick=()=>api('g_sync',{}).then(()=>{loadG();loadTasks()}).catch(()=>toast('Failed'));
+
+/* settings: every [data-k] control maps to a config key ("a.b.c" = nested) */
+const get=(o,k)=>k.split('.').reduce((a,b)=>a&&a[b],o);
+const patchOf=(k,v)=>k.split('.').reverse().reduce((a,key)=>({[key]:a}),v);
+const pct=e=>Math.max(0,Math.min(100,(e.value-e.min)/(e.max-e.min)*100))+'%';
+const lab=(e,v)=>{const s=$('.val[data-for="'+e.id+'"]');if(s)s.textContent=v+e.dataset.u;e.style.setProperty('--p',pct(e))};
+function paint(){
+  document.documentElement.style.setProperty('--acc',cfg.accent);
+  document.body.style.setProperty('--bgimg',cfg.ui_bg?'url(/photos/'+cfg.ui_bg+')':'none');
+  $$('[data-k]').forEach(e=>{const v=get(cfg,e.dataset.k);if(e.type==='checkbox')e.checked=v;else e.value=v;if(e.type==='range')lab(e,v)});
+  $$('[data-seg]').forEach(s=>[...s.children].forEach(b=>b.classList.toggle('on',b.dataset.v===String(get(cfg,s.dataset.seg)))));
+  $$('[data-c2]').forEach(b=>b.classList.toggle('on',b.dataset.c2===cfg.accent));
+  $$('.days button').forEach(b=>b.classList.toggle('on',cfg.tv.days.includes(+b.dataset.d)));
+  $('#wxcity').textContent=cfg.weather.city;$('#deckwarn').hidden=cfg.mode!=='photos'}
+async function save(p){
+  try{await api('config',p);toast('Saved');setTimeout(pv,2500)}catch(_){toast('Rejected')}
+  cfg=await api('config');paint();if(p.weather)setTimeout(loadWx,3000)}
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  save(patchOf(k,t.type==='checkbox'?t.checked:(t.type==='range'||t.dataset.num!==undefined)?+t.value:t.value))});
+document.addEventListener('input',e=>{const t=e.target;if(t.type==='range')lab(t,t.value)});
+document.addEventListener('click',e=>{
+  const v=e.target.closest('.val');
+  if(v){const r=$('#'+v.dataset.for),k=r.dataset.k,n=prompt('Exact value'+r.dataset.u+':',k?get(cfg,k):r.value);
+    if(n!==null&&n.trim()!==''&&!isNaN(+n)){if(k)save(patchOf(k,Math.round(+n)));else{r.value=Math.round(+n);lab(r,r.value)}}return}
+  const b=e.target.closest('button');if(!b||!cfg)return;
+  const seg=b.closest('[data-seg]');if(seg)return save(patchOf(seg.dataset.seg,b.dataset.v));
+  if(b.dataset.c2)return save({accent:b.dataset.c2});
+  if(b.closest('.days')){const d=+b.dataset.d,s=new Set(cfg.tv.days);s.has(d)?s.delete(d):s.add(d);return save({tv:{days:[...s].sort()}})}
+  if(b.dataset.c){let a=b.dataset.c;if(a==='toggle')a=held?'resume':'pause';
+    api('control',{action:a}).then(()=>setTimeout(pv,a==='next'||a==='prev'?2500:300),()=>toast('Failed'))}
+  if(b.dataset.r){toast('Sending…');api('remote',{key:b.dataset.r}).then(()=>toast('Sent'),()=>toast('Failed'))}});
+const scn=s=>s==='board'?'tasks deck':s==='cast'?'a cast':DECKS[s]?DECKS[s][0].toLowerCase()+' deck':'photo';
+async function pv(){
+  $(tabNow==='home'?'#hpv':'#pv').src='/preview.jpg?'+Date.now();
+  try{const s=await api('status');held=s.hold;
+    const sb=!!(s.standby&&s.standby.on);$('#sbbar').hidden=!sb;$('#ledg').classList.toggle('on',s.tv==='on');$('#ledr').classList.toggle('on',s.tv==='off');
+    $('#sbstate').textContent=sb?'Asleep — '+(s.standby.why==='tv'?'the TV is off':'on schedule'):'Awake'+(s.tv?' · TV is '+s.tv:'');
+    $('#live').innerHTML=sb?mi('bedtime')+' Standby':mi(s.hold?'pause_circle_outline':s.cast?'cast':'fiber_manual_record')+' '+(s.cast?'Cast':DECKS[s.scene]?DECKS[s.scene][0]:'Photo');
+    const ic=mi(s.hold?'play_arrow':'pause');$('#hold').innerHTML=ic;$('#hhold').innerHTML=ic;
+    const info=(s.cast?'Showing '+({text:'a message',image:'a picture',photo:'a photo'}[s.cast.kind]||'a cast')+' for '+s.cast.left+' more seconds':(s.hold?'Paused on: ':'Now showing: ')+scn(s.scene))+' · '+s.photos+' photos';
+    $('#pvinfo').textContent=info;$('#hinfo').textContent=info;$('#cstate').textContent=s.cast?'Casting — '+s.cast.left+' s left':''}catch(_){}}
+$('#rst').onclick=async()=>{if(confirm('Reset all display settings? Tasks, photos and devices are kept.')){
+  await api('config_reset',{});cfg=await api('config');paint();toast('Reset');loadWx()}};
+
+/* home: show a deck now, and cast a message, picture or surprise for a moment */
+$('#quick').onclick=e=>{const b=e.target.closest('[data-show]');if(b)api('control',{action:'show',name:b.dataset.show}).then(()=>{toast('Showing now — press play to resume the slideshow');setTimeout(pv,2500)},()=>toast('Failed'))};
+let castKind='text',castBg='#0a84ff',castFile=null;
+$('#castseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;castKind=b.dataset.v;
+  [...$('#castseg').children].forEach(x=>x.classList.toggle('on',x===b));['text','image','random'].forEach(k=>$('#cp_'+k).hidden=k!==castKind)};
+$('#cbg').onclick=e=>{const b=e.target.closest('button');if(!b)return;castBg=b.dataset.bg;$$('#cbg button').forEach(x=>x.classList.toggle('on',x===b))};
+$('#cpick').onclick=()=>$('#cfile').click();
+$('#cfile').onchange=e=>{castFile=e.target.files[0]||null;$('#cname').textContent=castFile?castFile.name:'Nothing chosen'};
+$('#cgo').onclick=async()=>{
+  const secs=+$('#csecs').value;
+  try{
+    if(castKind==='text'){const t=$('#ctext').value.trim();if(!t)return toast('Type a message first');await api('cast',{kind:'text',text:t,bg:castBg,secs})}
+    else if(castKind==='image'){if(!castFile)return toast('Choose an image first');await api('cast_image?secs='+secs,await shrink(castFile),true)}
+    else await api('cast',{kind:'random',secs});
+    toast('Showing on the TV');setTimeout(pv,2500)}
+  catch(_){toast('Could not show that')}};
+$('#cstop').onclick=()=>api('cast_stop',{}).then(()=>{toast('Back to the slideshow');setTimeout(pv,2500)});
+lab($('#csecs'),15);
+const wakeUp=()=>api('wake',{mins:30}).then(()=>{toast('Waking up…');setTimeout(pv,3500)},()=>toast('Failed'));
+$('#wakebtn').onclick=wakeUp;$('#sbwake').onclick=wakeUp;
+
+/* weather */
+function wmo(c,day){
+  if(c===0)return day?['☀️','Clear']:['🌙','Clear'];if(c===1)return day?['🌤️','Mostly clear']:['🌙','Mostly clear'];
+  if(c===2)return['⛅','Partly cloudy'];if(c===3)return['☁️','Overcast'];if(c===45||c===48)return['🌫️','Fog'];
+  if(c>=51&&c<=57)return['🌦️','Drizzle'];if(c>=61&&c<=67)return['🌧️','Rain'];
+  if(c>=71&&c<=77||c===85||c===86)return['🌨️','Snow'];if(c>=80&&c<=82)return['🌦️','Showers'];
+  if(c>=95)return['⛈️','Thunderstorm'];return['☁️','Cloudy']}
+let wxData=null;
+async function loadWx(){
+  if(!cfg)return;
+  let w;try{w=await api('weather')}catch(_){return}
+  wxData=w;const u=cfg.weather.units,cv=c=>Math.round(u==='f'?c*9/5+32:c),d=w.data;
+  $('#wx').hidden=!d;
+  if(d){const[i,t]=wmo(d.code,d.day);$('#wx').textContent=i+' '+cv(d.temp)+'° · '+cfg.weather.city;
+    $('#wxnow').textContent=i+' '+cv(d.temp)+'° '+t+' · feels '+cv(d.feels)+'° · humidity '+d.hum+'% · wind '+Math.round(d.wind)+' km/h · updated '+Math.max(0,Math.round(w.age/60))+' min ago'}
+  else $('#wxnow').textContent=!cfg.weather.enabled?'Weather is off.':w.err?'Cannot reach the weather service ('+w.err+'). Retrying every 2 minutes.':'Waiting for the first update…'}
+$('#wxchg').onclick=()=>{$('#wxsearch').hidden=!$('#wxsearch').hidden;$('#wxq').focus()};
+async function wxSearch(){
+  const q=$('#wxq').value.trim(),box=$('#wxres');box.textContent='';if(q.length<2)return;
+  try{const rs=await api('geocode?q='+encodeURIComponent(q));
+    if(!rs.length)box.textContent='No matches.';
+    rs.forEach(r=>{const b=el('button','',[r.name,r.admin,r.country].filter(Boolean).join(', '));
+      b.onclick=()=>{$('#wxsearch').hidden=true;box.textContent='';save({weather:{city:r.name.slice(0,60),lat:r.lat,lon:r.lon}})};box.append(b)})}
+  catch(_){box.textContent='Search failed. Is the Pi online?'}}
+$('#wxgo').onclick=wxSearch;$('#wxq').onkeydown=e=>{if(e.key==='Enter')wxSearch()};
+$('#wxref').onclick=()=>api('weather_refresh',{}).then(()=>{toast('Refreshing…');setTimeout(loadWx,3000)});
+
+/* analytics */
+let tilesAt=0;
+function buildTiles(){
+  const t=$('#tiles');t.textContent='';
+  Object.entries(DECKS).forEach(([id,[name,icon,col]])=>{
+    const d=el('div','tile');d.innerHTML='<img data-d="'+id+'" alt="'+name+'"><div class="row"><span class="ico" style="background:'+col+'">'+mi(icon)+'</span><span class="grow"><b>'+name+'</b></span><button class="btn" data-show="'+id+'">'+mi('tv')+'Show on TV</button></div>';
+    t.append(d)})}
+$('#tiles').onclick=e=>{const b=e.target.closest('[data-show]');if(b)api('control',{action:'show',name:b.dataset.show}).then(()=>toast('Showing on the TV — resume on the Screen tab'),()=>toast('Failed'))};
+const stat=(box,items)=>{box.textContent='';items.forEach(([v,l])=>{const d=el('div');d.append(el('b','',v),el('span','',l));box.append(d)})};
+function renderNet(n){
+  stat($('#netstat'),[[n.inet.up===null?'…':n.inet.up?'Online':'Offline','Internet'+(n.inet.ms!=null?' · '+n.inet.ms+' ms':'')],
+    [n.gw.ip?(n.gw.up?n.gw.ms+' ms':'Down'):'–','Gateway'],[n.devices.filter(x=>x.up).length+'/'+n.devices.length,'Devices up']]);
+  const l=$('#netlist');l.textContent='';
+  n.devices.forEach(x=>{
+    const r=el('div','row'),h=x.hist.filter(v=>v!==null).length,pc=x.hist.length?Math.round(h/x.hist.length*100):0;
+    r.append(el('span','dot '+(x.up?'up':'down')));
+    const nm=el('span','grow');nm.append(document.createTextNode(x.name));nm.append(el('span','sub',x.host+' · '+pc+'% up'));r.append(nm);
+    const tk=el('span','ticks');x.hist.slice(-20).forEach(v=>tk.append(el('i',v===null?'x':'')));r.append(tk);
+    r.append(el('span','num',x.up?x.ms+' ms':'offline'));
+    const d=el('button','');d.innerHTML=mi('close');d.style.cssText='background:none;color:var(--mute);padding:4px';d.onclick=()=>api('net_del',{id:x.id}).then(()=>setTimeout(loadNet,400));r.append(d);l.append(r)});
+  if(!n.devices.length)l.append(el('div','row mute','No devices yet. Add one below or scan the network.'))}
+const loadNet=()=>api('net').then(renderNet).catch(()=>{});
+$('#da').onclick=async()=>{const n=$('#dn').value.trim(),h=$('#dh').value.trim();if(!n||!h)return toast('Enter a name and an address');
+  try{await api('net_add',{name:n,host:h});$('#dn').value=$('#dh').value='';toast('Added');setTimeout(loadNet,1500)}catch(_){toast('Not a valid address')}};
+$('#dscan').onclick=async()=>{
+  const b=$('#dscan'),box=$('#scanres');b.disabled=true;b.innerHTML=mi('wifi')+'Scanning… about 10 seconds';box.textContent='';
+  try{const rs=await api('net_discover',{});const known=new Set((await api('net')).devices.map(d=>d.host));
+    rs.forEach(r=>{const row=el('div','row');const nm=el('span','grow');nm.append(document.createTextNode(r.name||r.ip));nm.append(el('span','sub',r.ip+' · '+r.mac));row.append(nm);
+      if(known.has(r.ip))row.append(el('span','mute','tracked'));
+      else{const a=el('button','btn');a.innerHTML=mi('add')+'Track';a.onclick=async()=>{await api('net_add',{name:(r.name||r.ip).slice(0,24),host:r.ip});a.remove();setTimeout(loadNet,1500)};row.append(a)}
+      box.append(row)});
+    if(!rs.length)box.append(el('div','row mute','Nothing found.'))}
+  catch(_){toast('Scan failed')}
+  b.disabled=false;b.innerHTML=mi('wifi')+'Scan this network'};
+const fl=a=>a?a.alt!=null?a.alt.toLocaleString()+' ft':'–':'–';
+async function loadPlanes(){
+  let p;try{p=await api('planes')}catch(_){return}
+  const s=p.stats;stat($('#plstat'),[[p.ts?s.air:'…','In the air'],[p.ts?s.ground:'–','On ground'],
+    [s.highest?s.highest.alt.toLocaleString()+' ft':'–','Highest'],[s.fastest?Math.round(s.fastest.gs)+' kt':'–','Fastest']]);
+  const l=$('#pllist');l.textContent='';
+  p.ac.slice(0,12).forEach(a=>{const r=el('div','row');
+    const nm=el('span','grow');nm.append(document.createTextNode(a.call));nm.append(el('span','sub',(a.type||'–')+(a.ground?' · on ground':'')));r.append(nm);
+    r.append(el('span','num',a.ground?'':fl(a)));r.append(el('span','num mute',a.gs!=null?Math.round(a.gs)+' kt':''));r.append(el('span','num mute',a.dst!=null?Math.round(a.dst)+' nm':''));l.append(r)});
+  if(!p.ts)l.append(el('div','row mute',p.err?'Feed unreachable: '+p.err:'Waiting for the first update…'))}
+async function loadWeek(){
+  const w=wxData&&wxData.data,box=$('#weekbox');box.textContent='';
+  if(!w||!w.days||w.days[0].rain===undefined){box.append(el('div','row mute','Waiting for weather data…'));return}
+  const u=cfg.weather.units,cv=c=>Math.round(u==='f'?c*9/5+32:c);
+  const h=el('div','row wk h');['Day','','Temp','Rain','Sun','Wind'].forEach(x=>h.append(el('span','',x)));box.append(h);
+  w.days.forEach(d=>{const r=el('div','row wk');const dd=new Date(d.date+'T00:00');
+    r.append(el('b','',d.date===today()?'Today':dd.toLocaleDateString(undefined,{weekday:'short'})));r.append(el('span','',wmo(d.code,1)[0]));
+    r.append(el('span','',cv(d.hi)+'° / '+cv(d.lo)+'°'));r.append(el('span','',d.rain.toFixed(1)+' mm'));r.append(el('span','',d.sun.toFixed(0)+' h'));r.append(el('span','',Math.round(d.wind)+' km/h'));box.append(r)});
+  const rain=w.days.reduce((a,d)=>a+d.rain,0),sunny=w.days.filter(d=>d.sun>=6).length;
+  const f=el('div','row mute','Rain this week: '+rain.toFixed(1)+' mm · Sunny days: '+sunny+' of '+w.days.length);box.append(f)}
+async function loadAnalytics(first){
+  if(first||Date.now()-tilesAt>15000){tilesAt=Date.now();$$('.tile img').forEach(i=>i.src='/deck/'+i.dataset.d+'.jpg?'+Date.now())}
+  loadNet();loadPlanes();await loadWx();loadWeek()}
+
+/* photos */
+async function loadPhotos(){
+  const ps=await api('photos'),g=$('#pg');g.textContent='';
+  $('#pst').textContent=ps.length+' of 60 · tap a photo to edit';
+  ps.slice().reverse().forEach(p=>{
+    const d=el('div','ph'+(p.hide?' off':''));
+    const i=el('img');i.src='/thumbs/'+p.name;i.loading='lazy';
+    d.onclick=()=>openPhoto(p);d.append(i);
+    if(p.hide||p.secs)d.append(el('span','badge',p.hide?'hidden':p.secs+' s'));
+    g.append(d)})}
+const isBg=()=>cfg&&cur&&cfg.ui_bg===cur.name;
+function bgBtn(){$('#pbg span').textContent=isBg()?'Remove background':'Use as background'}
+$('#pbg').onclick=async()=>{await save({ui_bg:isBg()?'':cur.name});bgBtn()};
+function openPhoto(p){cur=p;bgBtn();$('#lb img').src='/photos/'+p.name;$('#pin').checked=!p.hide;$('#psec').value=p.secs||'';$('#lb').hidden=false}
+const meta=async b=>{try{await api('photo_meta',{name:cur.name,...b});toast('Saved')}catch(_){toast('Rejected')}loadPhotos()};
+$('#pin').onchange=e=>{cur.hide=!e.target.checked;meta({hide:cur.hide})};
+$('#psec').onchange=e=>{const v=e.target.value.trim();cur.secs=v===''?null:+v;meta({secs:cur.secs})};
+$('#pshow').onclick=()=>{api('control',{action:'show',name:cur.name}).then(()=>toast('Showing now — resume on the Screen tab'),()=>toast('Failed'));$('#lb').hidden=true};
+$('#pdel').onclick=async()=>{if(confirm('Delete this photo?')){await api('photo_delete',{name:cur.name});$('#lb').hidden=true;loadPhotos()}};
+$('#pclose').onclick=()=>$('#lb').hidden=true;
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').hidden=true};
+$('#pu').onclick=()=>$('#pf').click();
+async function shrink(f){
+  let bm;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){bm=await createImageBitmap(f)}
+  const s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+$('#pf').onchange=async e=>{
+  const fs=[...e.target.files];let ok=0;
+  for(let i=0;i<fs.length;i++){
+    $('#pst').textContent='Uploading '+(i+1)+' of '+fs.length+'…';
+    try{await api('photo',await shrink(fs[i]),true);ok++}catch(_){toast('Failed: '+fs[i].name)}}
+  e.target.value='';await loadPhotos();toast(ok+' added')};
+
+/* system */
+$$('[data-pw]').forEach(b=>b.onclick=async()=>{const a=b.dataset.pw;
+  if(!confirm(a==='reboot'?'Restart the Pi now?':'Shut the Pi down? It stays off until you replug its power.'))return;
+  try{const r=await fetch('/api/power',{method:'POST',headers:{'X-Decks':'1'},body:JSON.stringify({action:a})});
+    if(!r.ok)throw 0;toast(a==='reboot'?'Restarting…':'Shutting down…')}catch(_){toast('Failed')}});
+const dur=s=>s>86400?Math.floor(s/86400)+' d '+Math.floor(s%86400/3600)+' h':Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min';
+async function loadStatus(){
+  const s=await api('status'),box=$('#st');box.textContent='';
+  [['Uptime',dur(s.uptime)],['CPU temperature',s.temp+' °C'],['Memory free',s.mem_free_mb+' of '+s.mem_total_mb+' MB'],
+   ['Power supply',s.throttled&0x1?'Under-voltage now!':s.throttled&0x10000?'Was under-voltage':'OK'],
+   ['Screen output',s.fb],['TV control (CEC)',s.cec?'Running':'Idle until first use'],['Photos',s.photos+' stored'],
+   ['Showing now',(s.hold?'Paused — ':'')+scn(s.scene)]].forEach(([k,v])=>{
+    const r=el('div','row kv');r.append(el('span','mute',k),el('span','',v));box.append(r)})}
+
+(async()=>{cfg=await api('config');buildDecks();buildTiles();paint();
+  if(wide())$$('details').forEach(d=>d.open=true);
+  const h=location.hash.slice(1);show(NAMES[h]?h:'home');
+  loadWx();api('status').then(s=>{held=s.hold;$('#live').innerHTML=mi(s.hold?'pause_circle_outline':'fiber_manual_record')+' '+(DECKS[s.scene]?DECKS[s.scene][0]:'Photo')}).catch(()=>{})})();
+</script>

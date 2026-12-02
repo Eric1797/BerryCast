@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+# runtime data and secrets live on the Pi in /opt/taskboard, never in this repository
+google.json
+auth.json
+config.json
+tasks.json
+photos/
+photos.json
+devices.json
+weather.json
+basemap.png
+cast.jpg
+standby_saved.json
+node_modules/

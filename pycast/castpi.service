@@ -1,0 +1,12 @@
+[Unit]
+Description=castpi test YouTube cast receiver (H.264 HW only)
+After=network-online.target
+
+[Service]
+Environment=PATH=/opt/castpi/node/bin:/opt/castpi/venv/bin:/usr/bin:/bin
+ExecStart=/opt/castpi/node/bin/node /opt/castpi/receiver.mjs
+ExecStopPost=-/bin/rm -f /run/castpi.ready
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
