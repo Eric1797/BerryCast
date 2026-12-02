@@ -272,14 +272,16 @@ There is **no login** (see [Security](#security)).
 | `POST /api/cast_stop` | | End the cast now |
 | `POST /api/remote` | `{"key":"on"\|"off"\|"pi"}` | TV on / standby / make the Pi the input |
 | `POST /api/wake` | `{"mins":1..240}` | Leave standby and stay awake |
-| `POST /api/power` | `{"action":"reboot"\|"poweroff"}` and header `X-Decks: 1` | Restart or shut down the Pi |
+| `POST /api/power` | `{"action":"reboot"\|"poweroff"}` | Restart or shut down the Pi |
 | `GET /api/weather` · `/api/geocode?q=` · `POST /api/weather_refresh` | | Weather data, city search, refresh |
 | `GET /api/net` · `POST /api/net_add` · `/api/net_del` · `/api/net_discover` | `{"name","host"}` · `{"id"}` · `{}` | Network devices |
 | `GET /api/planes` | | Aircraft near Kuwait |
 | `POST /api/g_url` · `/api/g_off` · `/api/g_sync` | `{"url"}` · `{}` · `{}` | Google Tasks connect / disconnect / sync now |
 | `POST /api/shutdown` | | Localhost only: used by the service's `ExecStop` |
 
-Example: `curl -X POST http://<pi>/api/cast -d '{"kind":"text","text":"Dinner is ready","bg":"#30d158","secs":30}'`
+Every `POST` must carry the header `X-Decks: 1`, or it is refused with 403.
+
+Example: `curl -X POST -H 'X-Decks: 1' http://<pi>/api/cast -d '{"kind":"text","text":"Dinner is ready","bg":"#30d158","secs":30}'`
 
 ## How the code is organised
 
@@ -355,7 +357,7 @@ Decks is built for a trusted home network:
 - **The web UI and API have no login.** Anyone on your network can use them, including `/api/power`. (A login was tried
   and removed again at the owner's request.) If your network is shared, put the Pi on its own VLAN or add a login in
   `decks/web.py` before exposing it.
-- The `X-Decks: 1` header on `/api/power` stops other websites from triggering it through your browser.
+- Every `POST` needs the `X-Decks: 1` header, which stops other websites from sending commands through your browser.
 - Responses carry `nosniff`, `X-Frame-Options: DENY`, `no-referrer` and a restrictive Content-Security-Policy; JSON bodies
   are limited to 1 MB and uploads to 8 MB; connections that stall are dropped after 20 seconds.
 - The service runs as **root** (raw ping, `/dev/fb0`, `vcgencmd` and CEC need it).

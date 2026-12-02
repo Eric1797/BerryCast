@@ -152,6 +152,10 @@ class Handler(BaseHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length", 0))
             p = self.path
+            # A custom header makes browsers preflight (and refuse) cross-site requests: no other website can
+            # POST here through a visitor's browser (CSRF), e.g. to point Google sync at its own script.
+            if self.headers.get("X-Decks") != "1":
+                return self.reply(403, {"error": "missing X-Decks header"})
             if not 0 <= n <= 8_000_000:
                 return self.reply(413, {"error": "too big"})
             if p == "/api/photo":
@@ -186,8 +190,8 @@ class Handler(BaseHTTPRequestHandler):
                 if body["key"] not in KEYS:
                     raise ValueError("unknown key")
                 return self.reply(200 if remote(body["key"]) else 500, {})
-            if p == "/api/power":  # the custom header makes browsers preflight (and refuse) cross-site requests
-                if self.headers.get("X-Decks") != "1" or body["action"] not in ("poweroff", "reboot"):
+            if p == "/api/power":
+                if body["action"] not in ("poweroff", "reboot"):
                     raise ValueError("power")
                 threading.Timer(1, subprocess.run, [["systemctl", body["action"]]]).start()  # after the reply goes out
                 return self.reply(200, {})

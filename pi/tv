@@ -1,3 +1,3 @@
 #!/bin/sh
 # tv on|off|shutdown : HDMI-CEC via the taskboard web API (it owns the CEC adapter).
-case "$1" in on|off|shutdown) curl -s -m 20 -X POST localhost/api/$([ "$1" = shutdown ] && echo shutdown || echo remote) -d "{\"key\":\"$1\"}" ;; *) echo "usage: tv on|off|shutdown" >&2; exit 1 ;; esac
+case "$1" in on|off|shutdown) curl -s -m 20 -X POST -H "X-Decks: 1" localhost/api/$([ "$1" = shutdown ] && echo shutdown || echo remote) -d "{\"key\":\"$1\"}" ;; *) echo "usage: tv on|off|shutdown" >&2; exit 1 ;; esac
