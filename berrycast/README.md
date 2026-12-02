@@ -1,4 +1,4 @@
-# PiCast cast receiver
+# BerryCast cast receiver
 
 [![Raspberry Pi 2B](https://img.shields.io/badge/Raspberry%20Pi-2B-C51A4A?logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-2-model-b/)
 [![YouTube](https://img.shields.io/badge/YouTube-cast%20target-FF0000?logo=youtube&logoColor=white)](#use)
@@ -8,7 +8,7 @@
 [![yt-dlp](https://img.shields.io/badge/yt--dlp-latest-red)](https://github.com/yt-dlp/yt-dlp)
 [![LAN only](https://img.shields.io/badge/network-LAN%20only-orange)](#security)
 
-This is the YouTube side of PiCast. It makes a Raspberry Pi 2B show up in the YouTube app's Cast menu, a bit like a
+This is the YouTube side of BerryCast. It makes a Raspberry Pi 2B show up in the YouTube app's Cast menu, a bit like a
 Chromecast that only does YouTube. Pick it on your phone or tablet and the video plays full screen over HDMI, decoded
 by the Pi's hardware H.264 decoder.
 
@@ -30,7 +30,7 @@ never has to decode video in software. If a video has no H.264 version it gets r
 slideshow. Quality is capped at 720p and 30 fps, which is what the Pi 2B can decode and scale smoothly.
 
 If YouTube's servers redirect, time out or drop the stream partway through, the receiver reconnects and picks up
-where it was instead of quitting. It also plays nicely with the PiCast slideshow: the slideshow freezes while a
+where it was instead of quitting. It also plays nicely with the BerryCast slideshow: the slideshow freezes while a
 video is on screen and comes back afterwards, and it shows a small cast icon in the corner whenever the receiver is
 ready.
 
@@ -49,7 +49,7 @@ LAN, and the install takes about 300 MB for Node.js, yt-dlp and the GStreamer pl
 Copy this folder to the Pi and run the installer as root:
 
 ```sh
-cd picast
+cd berrycast
 sh install.sh
 ```
 
