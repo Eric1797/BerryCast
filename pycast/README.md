@@ -6,6 +6,10 @@ Pi's HDMI output, decoded by the Pi's hardware H.264 decoder.
 
 It installs and runs under the name `castpi`: the folder is `/opt/castpi` and the service is `castpi.service`.
 
+> [!WARNING]
+> **Local networks only.** Anyone on the network can discover the receiver and cast to it, with no pairing or
+> password. Never expose it to the internet and do not run it on untrusted Wi-Fi.
+
 ## Features
 
 - **Shows in the YouTube cast menu.** It uses DIAL discovery on the local network, as a Chromecast does for YouTube.

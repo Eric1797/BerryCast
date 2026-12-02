@@ -8,6 +8,19 @@ Pi into a low-power sleep, sync tasks with Google Tasks, and show a message or p
 It is one small Python program (Pillow only, no browser on the Pi) that draws straight to the Linux framebuffer.
 That is why it boots to a picture in about 19 seconds and idles at under 1% CPU on a 900 MHz Pi 2B with no heatsink.
 
+> [!WARNING]
+> **For home and private local networks only.** The web UI, the HTTP API and the cast receiver have no login and
+> no encryption: anyone who can reach the Pi can control it, change its settings, delete photos, or restart it.
+> Never expose it to the internet (no port forwarding, no public IP, no tunnels) and do not run it on untrusted
+> networks such as public, school or office Wi-Fi. It is not safe there.
+
+| Raspberry Pi 2 Model B (the target) | Raspberry Pi 4 Model B | Raspberry Pi Zero 2 W |
+| --- | --- | --- |
+| ![Raspberry Pi 2 Model B](docs/images/pi2b.jpg) | ![Raspberry Pi 4 Model B](docs/images/pi4b.jpg) | ![Raspberry Pi Zero 2 W](docs/images/pizero2w.jpg) |
+| Built and tuned for this board. | Also works; plenty of headroom. | Same quad-core class; untested. |
+
+*Photos: Wikimedia Commons, CC BY-SA 4.0 (credits at the end).*
+
 | Task board | Weather | Aircraft |
 | --- | --- | --- |
 | ![board](docs/images/board.png) | ![weather](docs/images/weather.png) | ![planes](docs/images/planes.png) |
@@ -404,6 +417,11 @@ Measured on a Pi 2B (900 MHz, 1 GB, no heatsink) driving a 1360×768 TV:
 - HDMI-CEC: [libcec](https://github.com/Pulse-Eight/libcec) by Pulse-Eight.
 - Drawing: [Pillow](https://python-pillow.org).
 - YouTube casting: [yt-cast-receiver](https://github.com/patrickkfkan/yt-cast-receiver), [yt-dlp](https://github.com/yt-dlp/yt-dlp), [GStreamer](https://gstreamer.freedesktop.org).
+- Board photos (Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized):
+  [Raspberry Pi 2 Model B](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_2_Model_B_v1.1_top_new_(bg_cut_out).jpg) by Multicherry;
+  [Raspberry Pi 4 Model B](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg) and
+  [Raspberry Pi Zero 2 W](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Zero_2_W.jpg) by Laserlicht.
+  These photos keep their own licence; the MIT licence covers the code only.
 
 ## License
 
