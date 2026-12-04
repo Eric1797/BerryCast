@@ -43,7 +43,7 @@ def main():
                 blit(bytes(fb_geometry()[2] * fb_geometry()[1]))  # black screen before the signal is switched off
             except OSError:
                 pass
-            standby_enter(cfg["standby"]["hdmi_off"])
+            standby_enter(cfg["standby"]["hdmi_off"], why)
             print("standby: asleep,", why, file=sys.stderr, flush=True)
         elif not why and SB["on"]:
             standby_exit()

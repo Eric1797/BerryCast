@@ -53,7 +53,14 @@ def hdmi(on):
         pass
 
 
-def standby_enter(hdmi_off):
+def standby_enter(hdmi_off, why=None):
+    if why == "time" and TV["state"] != "off":
+        # Cutting the HDMI signal alone leaves the TV on ("no signal"), so tell it to power down first and give
+        # the command time to go out before the signal disappears.
+        cec_send("standby 0")
+        tv_set("off")
+        SB["tv_by_us"] = True
+        time.sleep(3)
     saved = {"gov": sysr(SYS_GOV), "leds": {}}
     for led in glob.glob("/sys/class/leds/*"):
         m = re.search(r"\[(.+?)\]", sysr(led + "/trigger") or "")
@@ -80,6 +87,9 @@ def standby_exit():
     for led, trig in saved["leds"].items():
         sysw(led + "/trigger", trig)
     SB["on"] = False
+    if SB.pop("tv_by_us", False):  # we switched the TV off for the night: bring it back
+        tv_set("on")
+        cec_send("on 0", "as")
 
 
 def standby_why(cfg, now):
@@ -89,7 +99,8 @@ def standby_why(cfg, now):
         return None
     if sb["by_time"] and night_active(now, {**sb, "enabled": True}):  # same from / to shape as night dimming
         return "time"
-    if sb["with_tv"] and TV["state"] == "off" and time.time() - TV["since"] > 120:
+    # not when we turned the TV off ourselves for the night, or the sleep would never end with the window
+    if sb["with_tv"] and TV["state"] == "off" and not SB.get("tv_by_us") and time.time() - TV["since"] > 120:
         return "tv"
     return None
 
